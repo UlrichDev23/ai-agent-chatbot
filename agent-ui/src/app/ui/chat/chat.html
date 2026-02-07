@@ -1,0 +1,17 @@
+<div class="p-3">
+  <div class="card-body">
+    <label style="display: block" class="form-label">Ask you question</label>
+    <input [(ngModel)]="query" style="width: 70%" type="text" class="ms-2" />
+    <button class="btn btn-outline-primary ms-2" (click)="askAgent()">Send</button>
+    @if(progressBar){
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    }
+  </div>
+  <div class="card-body">
+    @if(response()){
+    <markdown [data]="response()"></markdown>
+    }
+  </div>
+</div>
